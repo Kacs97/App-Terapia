@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan de Rehabilitación: Semitendinoso</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuente Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Ocultar scrollbar en pestañas de días en móvil manteniendo scroll táctil */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Animación suave para el temporizador flotante */
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen pb-32">
+
+  <!-- =========================================================
+       ENCABEZADO FIJO (HEADER) CON PROGRESO Y SEMÁFORO EVA
+       ========================================================= -->
+  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-4xl mx-auto px-4 pt-4 pb-3">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              +6 Meses · Retorno al Fútbol
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight mt-1">
+            Plan de Rehabilitación: Semitendinoso
+          </h1>
+          <p class="text-xs text-slate-300 mt-0.5">
+            Isquiotibial Grado 3 · Prevención de recaídas en fútbol explosivo
+          </p>
+        </div>
+
+        <!-- Botón Semáforo del Dolor (EVA) -->
+        <button
+          id="btn-open-eva"
+          type="button"
+          class="shrink-0 flex flex-col items-center justify-center bg-slate-800 hover:bg-slate-700 active:scale-95 transition border border-slate-700 rounded-xl px-3 py-2 text-xs font-semibold shadow-sm"
+          aria-label="Abrir Semáforo del Dolor EVA"
+        >
+          <div class="flex items-center gap-1.5">
+            <span id="eva-header-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span>Dolor EVA</span>
+          </div>
+          <span id="eva-header-val" class="text-[11px] text-slate-300 mt-0.5 font-normal">Registrar</span>
+        </button>
+      </div>
+
+      <!-- Barra de Progreso Diario -->
+      <div class="mt-3.5 bg-slate-800/80 rounded-xl p-2.5 border border-slate-700/70">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="font-medium text-slate-200">
+            Progreso de <span id="progress-day-label" class="font-bold text-white">Domingo</span>
+          </span>
+          <span id="progress-stats" class="font-bold text-emerald-400">0% (0/0)</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-700 rounded-full overflow-hidden">
+          <div
+            id="progress-bar"
+            class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Selector de Días de la Semana -->
+    <nav class="bg-white border-b border-slate-200 text-slate-700">
+      <div class="max-w-4xl mx-auto px-2 sm:px-4">
+        <div id="day-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2.5">
+          <!-- Renderizado dinámicamente por JS -->
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       CONTENIDO PRINCIPAL
+       ========================================================= -->
+  <main class="max-w-4xl mx-auto px-4 pt-5 space-y-6">
+
+    <!-- Banner Resumen del Día Seleccionado -->
+    <section id="day-banner" class="rounded-2xl p-4 border shadow-sm transition-colors">
+      <!-- Renderizado dinámicamente -->
+    </section>
+
+    <!-- Acordeón Clínico: Reglas de Oro para el Fútbol Explosivo -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <button
+        id="btn-toggle-rules"
+        type="button"
+        class="w-full flex items-center justify-between p-4 text-left hover:bg-slate-50 transition"
+        aria-expanded="false"
+      >
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-bold text-slate-900 text-sm sm:text-base">
+              Reglas de Oro para Volver al Fútbol Explosivo
+            </h2>
+            <p class="text-xs text-slate-500">Protocolo clínico anti-recaídas para semitendinoso</p>
+          </div>
+        </div>
+        <svg id="rules-chevron" class="w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <div id="rules-content" class="hidden px-4 pb-4 pt-1 border-t border-slate-100 space-y-3 text-xs sm:text-sm text-slate-600">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+            <h3 class="font-bold text-slate-900 mb-1">1. Calentamiento Obligatorio (12-15 min)</h3>
+            <p>Nunca entres a jugar o hacer sprints en frío. Realiza movilidad articular, activación de glúteo con banda y carreras progresivas al 60%, 75% y 85% antes de exigir explosividad.</p>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+            <h3 class="font-bold text-slate-900 mb-1">2. Progresión Excéntrica (Clave del Semitendinoso)</h3>
+            <p>El isquiotibial se rompe al frenar la pierna durante el sprint. Por eso los ejercicios de <strong>bajada lenta (3 segundos)</strong> en fitball, deslizamientos y RDL son tu mejor blindaje.</p>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+            <h3 class="font-bold text-slate-900 mb-1">3. Regla de las 48 Horas en Fuerza</h3>
+            <p>El tejido muscular necesita 48 horas para reparar microfibras tras fuerza intensa. Por eso intercalamos Fuerza (Lun-Mié-Vie) con Movilidad y Estiramiento diario.</p>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+            <h3 class="font-bold text-slate-900 mb-1">4. Control de Dolor (Regla EVA ≤ 3/10)</h3>
+            <p>Una molestia leve (1-3/10) que desaparece al terminar o al día siguiente es aceptable. Dolor punzante (&gt;4/10) o rigidez matutina fuerte indica reducir carga inmediatamente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contenedor de Categorías y Tarjetas de Ejercicios -->
+    <div id="exercises-container" class="space-y-8">
+      <!-- Renderizado dinámicamente por JS -->
+    </div>
+
+    <!-- Botón Reiniciar Progreso del Día -->
+    <div class="pt-4 pb-8 flex justify-center">
+      <button
+        id="btn-reset-day"
+        type="button"
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 bg-white border border-slate-300 hover:bg-slate-100 hover:text-slate-900 active:scale-95 transition shadow-sm"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        Reiniciar progreso de <span id="reset-day-name">Domingo</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       TEMPORIZADOR FLOTANTE INFERIOR
+       ========================================================= -->
+  <div
+    id="floating-timer"
+    class="hidden fixed bottom-0 left-0 right-0 z-40 p-3 sm:p-4 pointer-events-none"
+  >
+    <div class="max-w-xl mx-auto bg-slate-900 text-white rounded-2xl shadow-2xl border border-slate-700 p-3.5 sm:p-4 pointer-events-auto animate-slide-up">
+      <div class="flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="timer-mode-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300">
+              Ejecución
+            </span>
+            <span id="timer-status-text" class="text-[11px] text-slate-400">En curso...</span>
+          </div>
+          <p id="timer-exercise-name" class="text-xs sm:text-sm font-semibold text-slate-100 truncate mt-1">
+            Ejercicio
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div id="timer-display" class="text-2xl sm:text-3xl font-extrabold tabular-nums tracking-tight text-white">
+            00:30
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button
+              id="timer-btn-toggle"
+              type="button"
+              class="w-10 h-10 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 flex items-center justify-center font-bold active:scale-95 transition"
+              title="Pausar / Reanudar"
+            >
+              <svg id="timer-icon-pause" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+              </svg>
+              <svg id="timer-icon-play" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </button>
+            <button
+              id="timer-btn-reset"
+              type="button"
+              class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center active:scale-95 transition border border-slate-700"
+              title="Reiniciar"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+            <button
+              id="timer-btn-close"
+              type="button"
+              class="w-9 h-10 rounded-xl bg-slate-800/70 hover:bg-rose-500/20 hover:text-rose-300 text-slate-400 flex items-center justify-center active:scale-95 transition"
+              title="Cerrar temporizador"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Barra visual de tiempo restante -->
+      <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mt-3">
+        <div id="timer-progress-bar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 100%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: SEMÁFORO DEL DOLOR (REGLA EVA 0-10)
+       ========================================================= -->
+  <div id="eva-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Semáforo del Dolor (EVA 0-10)</h3>
+          <p class="text-xs text-slate-300">Registro para <span id="eva-modal-day" class="font-semibold text-white">Domingo</span></p>
+        </div>
+        <button id="btn-close-eva" type="button" class="text-slate-400 hover:text-white p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <p class="text-xs text-slate-600">
+          Selecciona tu nivel de molestia en el semitendinoso (parte posterior del muslo) hoy:
+        </p>
+
+        <!-- Botones 0 a 10 -->
+        <div id="eva-buttons" class="grid grid-cols-6 gap-2">
+          <!-- Generado por JS -->
+        </div>
+
+        <!-- Interpretación Clínica -->
+        <div class="space-y-2 text-xs pt-2 border-t border-slate-100">
+          <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+            <span class="w-3 h-3 rounded-full bg-emerald-500 mt-0.5 shrink-0"></span>
+            <div>
+              <strong>0 - 2 (Zona Verde · Seguro):</strong> Sin dolor o tensión muy leve. Puedes completar la rutina y progresar carga con técnica limpia.
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+            <span class="w-3 h-3 rounded-full bg-amber-500 mt-0.5 shrink-0"></span>
+            <div>
+              <strong>3 - 5 (Zona Ámbar · Precaución):</strong> Molestia moderada. Reduce peso o repeticiones un 20-30%, evita rangos extremos y prioriza movilidad.
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">
+            <span class="w-3 h-3 rounded-full bg-rose-500 mt-0.5 shrink-0"></span>
+            <div>
+              <strong>6 - 10 (Zona Roja · Detener):</strong> Dolor agudo o punzante. Suspende ejercicios de fuerza, haz solo respiración/movilidad suave y consulta a tu fisioterapeuta.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: CONFIRMACIÓN DE REINICIO (SIN confirm())
+       ========================================================= -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 p-5 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-bold text-slate-900 text-base">¿Reiniciar progreso?</h3>
+          <p class="text-xs text-slate-500">Se desmarcarán todas las series completadas de <strong id="reset-modal-day-label">Domingo</strong>.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="btn-cancel-reset" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+          Cancelar
+        </button>
+        <button id="btn-confirm-reset" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 transition">
+          Sí, reiniciar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LÓGICA DE LA APLICACIÓN (JAVASCRIPT)
+       ========================================================= -->
+  <script>
+    /**
+     * 1. ILUSTRACIONES SVG ANATÓMICAS INLINE (LIMPIAS Y VECTORIALES)
+     * Cada SVG muestra postura correcta, implemento, flecha de dirección y músculo objetivo resaltado.
+     */
+    const SVGS = {
+      lunge_angles: `
+        <svg viewBox="0 0 220 130" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" rx="12" fill="#f8fafc"/>
+          <!-- Colchoneta -->
+          <rect x="20" y="108" width="180" height="8" rx="4" fill="#cbd5e1"/>
+          <!-- Guías de ángulos 0, 45, 90 -->
+          <path d="M120 108 L155 108 M120 108 L145 83 M120 108 L120 73" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="158" y="106" font-size="9" fill="#059669" font-weight="700">0°</text>
+          <text x="147" y="82" font-size="9" fill="#059669" font-weight="700">45°</text>
+          <text x="114" y="68" font-size="9" fill="#059669" font-weight="700">90°</text>
+          <!-- Figura arrodillada en zancada -->
+          <circle cx="95" cy="30" r="10" fill="#1e293b"/>
+          <path d="M95 40 L92 75" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <!-- Pierna trasera arrodillada -->
+          <path d="M92 75 L82 106 L52 106" stroke="#475569" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Pierna delantera (músculo objetivo tobillo/cadera) -->
+          <path d="M92 75 L132 76 L138 106" stroke="#059669" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Flecha movimiento rodilla adelante -->
+          <path d="M136 62 L158 62" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="158,58 166,62 158,66" fill="#f59e0b"/>
+        </svg>
+      `,
+      rockbacks: `
+        <svg viewBox="0 0 220 130" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" rx="12" fill="#f8fafc"/>
+          <rect x="20" y="108" width="180" height="8" rx="4" fill="#cbd5e1"/>
+          <!-- Figura manos juntas sentándose hacia talones -->
+          <circle cx="132" cy="48" r="9.5" fill="#1e293b"/>
+          <!-- Torso inclinado -->
+          <path d="M126 56 L86 78" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <!-- Brazos juntos al frente -->
+          <path d="M120 60 L152 68" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+          <!-- Piernas flexionadas (cadera a talones) -->
+          <path d="M86 78 L112 106 L74 106" stroke="#059669" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Flecha hacia atrás -->
+          <path d="M84 62 L60 68" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="61,64 52,70 63,72" fill="#f59e0b"/>
+        </svg>
+      `,
+      hip_90_90: `
+        <svg viewBox="0 0 220 130" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" rx="12" fill="#f8fafc"/>
+          <rect x="20" y="108" width="180" height="8" rx="4" fill="#cbd5e1"/>
+          <!-- Persona sentada -->
+          <circle cx="110" cy="34" r="9.5" fill="#1e293b"/>
+          <path d="M110 44 L106 84" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <!-- Brazos atrás apoyados -->
+          <path d="M108 54 L86 104" stroke="#64748b" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Pierna izquierda 90° -->
+          <path d="M106 84 L138 78 L156 105" stroke="#059669" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Pierna derecha 90° -->
+          <path d="M106 84 L126 96 L104 106" stroke="#10b981" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Flechas rotación derecha-izquierda -->
+          <path d="M135 55 Q155 50 165 65" stroke="#f59e0b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <polygon points="161,66 168,70 168,61" fill="#f59e0b"/>
+          <polygon points="138,51 130,56 139,59" fill="#f59e0b"/>
+        </svg>
+      `,
+      quadruped_breathing: `
+        <svg viewBox="0 0 220 130" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" rx="12" fill="#f8fafc"/>
+          <rect x="20" y="108" width="180" height="8" rx="4" fill="#cbd5e1"/>
+          <!-- Posición de gateo -->
+          <circle cx="152" cy="56" r="9" fill="#1e293b"/>
+          <!-- Espalda neutra + abdomen resaltado -->
+          <path d="M142 62 L82 64" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <!-- Zona diafragma/core -->
+          <ellipse cx="112" cy="72" rx="16" ry="7" fill="#10b981" fill-opacity="0.35" stroke="#059669" stroke-width="2" stroke-dasharray="3 2"/>
+          <!-- Brazos -->
+          <path d="M138 64 L138 106" stroke="#475569" stroke-width="5.5" stroke-linecap="round"/>
+          <!-- Piernas -->
+          <path d="M82 64 L82 106 L56 106" stroke="#475569" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Ondas de respiración -->
+          <path d="M166 52 Q174 56 166 60 M173 49 Q183 56 173 63" stroke="#0ea5e9" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+      `,
+      monster_walk: `
+        <svg viewBox="0 0 220 130" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" rx="12" fill="#f8fafc"/>
+          <line x1="25" y1="112" x2="195" y2="112" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+          <!-- Persona vista frontal en semi-sentadilla -->
+          <circle cx="110" cy="24" r="9.5" fill="#1e293b"/>
+          <path d="M110 34 L110 66" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+          <!-- Piernas separadas (glúteo medio) -->
+          <path d="M104 66 L86 86 L82 110" stroke="#1d4ed8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M116 66 L134 86 L138 110" stroke="#1d4ed8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Banda elástica en rodillas/tobillos -->
+          <rect x="82" y="83" width="56" height="6" rx="3" fill="#f59e0b"/>
+          <!-- Flechas desplazamiento lateral -->
+          <path d="M150 75 L176 75" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="175,71 183,75 175,79" fill="#0f172a"/>
+          <path d="M70 75 L44 75" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="45,71 37,75 45,79" fill="#0f172a"/>
+        </svg>
+      `,
+      heel_bridge: `
+        <svg viewBox="0 0 220 130" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" rx="12" fill="#f8fafc"/>
+          <rect x="20" y="108" width="180" height="8" rx="4" fill="#cbd5e1"/>
+          <!-- Echado elevando cadera sobre talones -->
+          <circle cx="52" cy="96" r="9" fill="#1e293b"/>
+          <path d="M62 102 L116 74" stroke="#1e293b" stroke-width="7.5" stroke-linecap="round"/>
+          <!-- Muslo/isquio resaltado -->
+          <path d="M116 74 L152 74 L164 106" stroke="#dc2626" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Punta del pie levantada (apoyo de talón) -->
+          <path d="M164 106 L174 98" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Flecha arriba en cadera -->
+          <path d="M116 64 L116 42" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="112,43 116,35 120,43" fill="#f59e0b"/>
+        </svg>
+      `,
+      fitball_curl: `
+        <svg viewBox="0 0 220 130" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" rx="12" fill="#f8fafc"/>
+          <rect x="18" y="108" width="184" height="8" rx="4" fill="#cbd5e1"/>
+          <!-- Fitball -->
+          <circle cx="164" cy="86" r="22" fill="#3b82f6" fill-opacity="0.2" stroke="#2563eb" stroke-width="3"/>
+          <!-- Cuerpo en puente -->
+          <circle cx="42" cy="96" r="8.5" fill="#1e293b"/>
+          <path d="M52 102 L104 78" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <!-- Piernas (isquiotibial resaltado en rojo) -->
+          <path d="M104 78 L134 62 L162 66" stroke="#dc2626" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Flecha ida y vuelta de la pelota -->
+          <path d="M140 44 L182 44" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="181,40 189,44 181,48" fill="#f59e0b"/>
+          <polygon points="141,40 133,44 141,48" fill="#f59e0b"/>
+        </svg>
+      `,
+      kneeling_thrust: `
+        <svg viewBox="0 0 220 130" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" rx="12" fill="#f8fafc"/>
+          <rect x="25" y="108" width="170" height="8" rx="4" fill="#cbd5e1"/>
+          <!-- Arrodillado con mancuerna en pecho/cadera -->
+          <circle cx="115" cy="28" r="9.5" fill="#1e293b"/>
+          <path d="M115 38 L112 76" stroke="#1e293b" stroke-width="7.5" stroke-linecap="round"/>
+          <!-- Muslos y piernas -->
+          <path d="M112 76 L112 106 L74 106" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Pesa / Mancuerna -->
+          <rect x="120" y="54" width="18" height="10" rx="3" fill="#475569"/>
+          <!-- Flecha empuje cadera adelante -->
+          <path d="M88 76 L104 76" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="103,72 111,76 103,80" fill="#f59e0b"/>
+        </svg>
+      `,
+      rdl: `
+        <svg viewBox="0 0 220 130" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" rx="12" fill="#f8fafc"/>
+          <line x1="25" y1="112" x2="195" y2="112" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+          <!-- Bisagra de cadera (RDL) -->
+          <circle cx="148" cy="44" r="9" fill="#1e293b"/>
+          <path d="M139 48 L88 62" stroke="#1e293b" stroke-width="7.5" stroke-linecap="round"/>
+          <!-- Piernas semi-flexionadas (isquiotibial en rojo) -->
+          <path d="M88 62 L98 88 L96 110" stroke="#dc2626" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Brazos sosteniendo peso -->
+          <path d="M126 52 L124 88" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="124" cy="92" r="7" fill="#334155"/>
+          <!-- Flecha cadera atrás -->
+          <path d="M78 62 L56 62" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="57,58 49,62 57,66" fill="#f59e0b"/>
+        </svg>
+      `,
+      fitball_crunch: `
+        <svg viewBox="0 0 220 130" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" rx="12" fill="#f8fafc"/>
+          <line x1="25" y1="112" x2="195" y2="112" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+          <!-- Fitball -->
+          <circle cx="96" cy="88" r="23" fill="#3b82f6" fill-opacity="0.2" stroke="#2563eb" stroke-width="3"/>
+          <!-- Persona haciendo crunch -->
+          <circle cx="64" cy="48" r="9" fill="#1e293b"/>
+          <path d="M72 54 Q96 68 122 70" stroke="#1d4ed8" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+          <!-- Piernas firmes en el piso -->
+          <path d="M122 70 L150 74 L152 110" stroke="#475569" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Flecha contracción abdominal -->
+          <path d="M76 38 Q92 34 102 44" stroke="#f59e0b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <polygon points="99,46 107,48 104,40" fill="#f59e0b"/>
+        </svg>
+      `,
+      heel_slides: `
+        <svg viewBox="0 0 220 130" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" rx="12" fill="#f8fafc"/>
+          <rect x="18" y="108" width="184" height="8" rx="4" fill="#cbd5e1"/>
+          <!-- Echado en puente deslizando talones -->
+          <circle cx="44" cy="96" r="8.5" fill="#1e293b"/>
+          <path d="M54 102 L106 80" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <!-- Pierna extendiéndose lentamente -->
+          <path d="M106 80 L146 86 L176 105" stroke="#dc2626" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Flecha deslizamiento en el piso -->
+          <path d="M148 96 L186 96" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="185,92 193,96 185,100" fill="#f59e0b"/>
+          <polygon points="149,92 141,96 149,100" fill="#f59e0b"/>
+        </svg>
+      `,
+      single_leg_chair: `
+        <svg viewBox="0 0 220 130" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" rx="12" fill="#f8fafc"/>
+          <line x1="20" y1="112" x2="200" y2="112" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+          <!-- Silla -->
+          <path d="M55 55 L55 110 M55 82 L92 82 L92 110" stroke="#64748b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Persona bajando a 1 pierna -->
+          <circle cx="116" cy="30" r="9" fill="#1e293b"/>
+          <path d="M114 40 L96 74" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <!-- Pierna de apoyo -->
+          <path d="M96 74 L126 84 L122 110" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Pierna libre extendida al frente -->
+          <path d="M96 74 L152 82" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round"/>
+          <!-- Flecha bajada/subida -->
+          <path d="M142 36 L142 60" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="138,59 142,67 146,59" fill="#f59e0b"/>
+        </svg>
+      `,
+      single_leg_rdl: `
+        <svg viewBox="0 0 220 130" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" rx="12" fill="#f8fafc"/>
+          <line x1="25" y1="112" x2="195" y2="112" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+          <!-- Avión / Peso muerto a 1 pierna -->
+          <circle cx="162" cy="52" r="8.5" fill="#1e293b"/>
+          <!-- Línea cuerpo + pierna trasera -->
+          <path d="M152 54 L104 60 L54 54" stroke="#1e293b" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+          <!-- Pierna de apoyo (semitendinoso en rojo) -->
+          <path d="M104 60 L108 86 L104 110" stroke="#dc2626" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Brazos equilibrando -->
+          <path d="M138 56 L138 86" stroke="#64748b" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Flecha equilibrio -->
+          <path d="M54 42 L54 66" stroke="#f59e0b" stroke-width="2" stroke-dasharray="2 2"/>
+        </svg>
+      `,
+      reverse_lunge: `
+        <svg viewBox="0 0 220 130" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" rx="12" fill="#f8fafc"/>
+          <line x1="20" y1="112" x2="200" y2="112" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+          <!-- Posición de carrera hacia atrás -->
+          <circle cx="116" cy="28" r="9" fill="#1e293b"/>
+          <path d="M114 38 L104 72" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <!-- Pierna delantera fuerte -->
+          <path d="M104 72 L138 78 L138 110" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Pierna trasera yendo atrás -->
+          <path d="M104 72 L80 96 L60 110" stroke="#dc2626" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Brazos en braceo de carrera -->
+          <path d="M112 48 L134 58 L142 46" stroke="#475569" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Flecha paso atrás -->
+          <path d="M74 84 L50 84" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="51,80 43,84 51,88" fill="#f59e0b"/>
+        </svg>
+      `,
+      hip_thrust_bench: `
+        <svg viewBox="0 0 220 130" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" rx="12" fill="#f8fafc"/>
+          <line x1="20" y1="112" x2="200" y2="112" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+          <!-- Banco / Sillón -->
+          <rect x="28" y="68" width="44" height="44" rx="5" fill="#94a3b8"/>
+          <!-- Persona en Hip Thrust -->
+          <circle cx="58" cy="54" r="8.5" fill="#1e293b"/>
+          <path d="M68 64 L124 64" stroke="#1e293b" stroke-width="7.5" stroke-linecap="round"/>
+          <!-- Piernas 90° -->
+          <path d="M124 64 L162 64 L162 110" stroke="#dc2626" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Flecha arriba -->
+          <path d="M122 52 L122 32" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="118,33 122,25 126,33" fill="#f59e0b"/>
+        </svg>
+      `,
+      calf_wall: `
+        <svg viewBox="0 0 220 130" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" rx="12" fill="#f8fafc"/>
+          <!-- Pared -->
+          <rect x="166" y="16" width="12" height="98" rx="3" fill="#94a3b8"/>
+          <line x1="25" y1="112" x2="180" y2="112" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+          <!-- Persona empujando pared -->
+          <circle cx="122" cy="30" r="9" fill="#1e293b"/>
+          <path d="M118 40 L102 74" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <!-- Brazos a la pared -->
+          <path d="M114 48 L164 52" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+          <!-- Pierna delantera flexionada -->
+          <path d="M102 74 L128 84 L128 110" stroke="#64748b" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Pierna trasera estirando pantorrilla (resaltada) -->
+          <path d="M102 74 L66 110" stroke="#0d9488" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+      `,
+      seated_hamstring: `
+        <svg viewBox="0 0 220 130" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" rx="12" fill="#f8fafc"/>
+          <rect x="20" y="108" width="180" height="8" rx="4" fill="#cbd5e1"/>
+          <!-- Sentado estirando isquiotibial con espalda neutra -->
+          <circle cx="96" cy="40" r="9" fill="#1e293b"/>
+          <path d="M90 48 L72 94" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <!-- Pierna estirada (femoral resaltado) -->
+          <path d="M72 94 L162 104" stroke="#0d9488" stroke-width="7" stroke-linecap="round"/>
+          <!-- Pie en dorsiflexión -->
+          <path d="M162 104 L164 90" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Brazo alcanzando hacia adelante -->
+          <path d="M88 58 L142 86" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      `,
+      supine_twist: `
+        <svg viewBox="0 0 220 130" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" rx="12" fill="#f8fafc"/>
+          <rect x="20" y="108" width="180" height="8" rx="4" fill="#cbd5e1"/>
+          <!-- Echado en rotación lateral / Figura 4 -->
+          <circle cx="48" cy="96" r="8.5" fill="#1e293b"/>
+          <path d="M58 100 L114 96" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <!-- Pierna base -->
+          <path d="M114 96 L176 102" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+          <!-- Pierna cruzada estirando glúteo/lateral -->
+          <path d="M114 96 L132 68 L156 82" stroke="#0d9488" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Flecha suave de rotación -->
+          <path d="M126 56 Q142 52 148 64" stroke="#f59e0b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <polygon points="144,65 151,69 151,60" fill="#f59e0b"/>
+        </svg>
+      `
+    };
+
+    /**
+     * 2. CATÁLOGO COMPLETO DE LOS 18 EJERCICIOS
+     */
+    const EXERCISES = {
+      // --- MOVILIDAD (Diario) ---
+      m1: {
+        id: 'm1',
+        category: 'movilidad',
+        name: 'Movilidad de Tobillo y Cadera en Zancada (0°, 45° y 90°)',
+        ref: 'Ref. terapia: Arrodillado recto 0°, 45° y 90° / flexión de rodilla al centro',
+        sets: 2,
+        reps: '10 reps / ángulo',
+        tempo: 'Lento (2s adelante)',
+        restLabel: '30s',
+        execSec: 45,
+        restSec: 30,
+        tip: 'Mantén el talón delantero siempre pegado al suelo al llevar la rodilla hacia adelante. Evita arquear la zona lumbar.',
+        svg: SVGS.lunge_angles
+      },
+      m2: {
+        id: 'm2',
+        category: 'movilidad',
+        name: 'Balanceo de Cadera hacia Talones (Rockbacks)',
+        ref: 'Ref. terapia: Manos juntas tratar de sentarse',
+        sets: 2,
+        reps: '10 reps',
+        tempo: '3s atrás / 2s pausa',
+        restLabel: '30s',
+        execSec: 50,
+        restSec: 30,
+        tip: 'Lleva los glúteos hacia los talones manteniendo la espalda larga. Siente cómo se libera la cadera y el aductor sin dolor.',
+        svg: SVGS.rockbacks
+      },
+      m3: {
+        id: 'm3',
+        category: 'movilidad',
+        name: 'Rotación de Cadera 90/90 Sentado',
+        ref: 'Ref. terapia: Sentado mover piernas de derecha a izquierda',
+        sets: 2,
+        reps: '10 reps alternas',
+        tempo: 'Fluido controlado',
+        restLabel: '30s',
+        execSec: 45,
+        restSec: 30,
+        tip: 'Mantén el pecho erguido (puedes apoyar las manos atrás). Gira ambas rodillas suavemente de un lado a otro.',
+        svg: SVGS.hip_90_90
+      },
+      m4: {
+        id: 'm4',
+        category: 'movilidad',
+        name: 'Respiración Diafragmática en Cuadrupedia',
+        ref: 'Ref. terapia: Respiraciones en posición de gateo',
+        sets: 2,
+        reps: '8 respiraciones',
+        tempo: '4s inhalar / 6s exhalar',
+        restLabel: '30s',
+        execSec: 80,
+        restSec: 30,
+        tip: 'Al exhalar largo, activa suavemente el abdomen profundo (ombligo hacia adentro) para estabilizar la pelvis y descargar el isquiotibial.',
+        svg: SVGS.quadruped_breathing
+      },
+
+      // --- FORTALECIMIENTO A (Lunes y Viernes) ---
+      fa1: {
+        id: 'fa1',
+        category: 'fuerza',
+        name: 'Caminata Lateral con Banda Elástica (Monster Walk)',
+        ref: 'Ref. terapia: Liga lateral para abductor y glúteo',
+        sets: 3,
+        reps: '12 pasos / lado',
+        tempo: 'Controlado sin colapsar',
+        restLabel: '45s',
+        execSec: 45,
+        restSec: 45,
+        tip: 'Mantén tensión constante en la banda y evita que las rodillas se metan hacia adentro. Fundamental para estabilidad en cambios de dirección.',
+        svg: SVGS.monster_walk
+      },
+      fa2: {
+        id: 'fa2',
+        category: 'fuerza',
+        name: 'Puente de Glúteo sobre Talones',
+        ref: 'Ref. terapia: Hip thrust echado con talones',
+        sets: 3,
+        reps: '12 reps',
+        tempo: '2s sub / 2s arriba / 3s baj',
+        restLabel: '60s',
+        execSec: 60,
+        restSec: 60,
+        tip: 'Empuja el suelo con los talones manteniendo las puntas arriba. Aprieta glúteos arriba sin hiperextender la espalda baja.',
+        svg: SVGS.heel_bridge
+      },
+      fa3: {
+        id: 'fa3',
+        category: 'fuerza',
+        name: 'Curl Femoral Excéntrico en Fitball',
+        ref: 'Ref. terapia: Hip thrust con pelota y flexión de piernas',
+        sets: 3,
+        reps: '8-10 reps',
+        tempo: '3s extensión lenta (Clave)',
+        restLabel: '75s',
+        execSec: 50,
+        restSec: 75,
+        tip: 'Ejercicio estrella para el semitendinoso: mantén la cadera alta mientras extiendes las piernas muy despacio (3 segundos).',
+        svg: SVGS.fitball_curl
+      },
+      fa4: {
+        id: 'fa4',
+        category: 'fuerza',
+        name: 'Empuje de Cadera de Rodillas con Carga',
+        ref: 'Ref. terapia: Hip thrust con rodilla y pesas',
+        sets: 3,
+        reps: '10-12 reps',
+        tempo: 'Subida firme / 2s bajada',
+        restLabel: '60s',
+        execSec: 45,
+        restSec: 60,
+        tip: 'Inicia el movimiento llevando la cadera atrás y extiende con fuerza desde los glúteos, manteniendo el core firme.',
+        svg: SVGS.kneeling_thrust
+      },
+      fa5: {
+        id: 'fa5',
+        category: 'fuerza',
+        name: 'Peso Muerto Rumano (RDL)',
+        ref: 'Ref. terapia: Peso muerto',
+        sets: 3,
+        reps: '10 reps',
+        tempo: '3s bajada bisagra / 1s sub',
+        restLabel: '75s',
+        execSec: 45,
+        restSec: 75,
+        tip: 'Rodillas ligeramente desbloqueadas y espalda recta. Lleva la cadera hacia atrás hasta sentir tensión controlada en isquiotibiales.',
+        svg: SVGS.rdl
+      },
+      fa6: {
+        id: 'fa6',
+        category: 'fuerza',
+        name: 'Estabilidad de Core / Crunch en Fitball',
+        ref: 'Ref. terapia: Abdominales con pelota',
+        sets: 3,
+        reps: '12-15 reps',
+        tempo: 'Controlado sin jalar cuello',
+        restLabel: '45s',
+        execSec: 45,
+        restSec: 45,
+        tip: 'Un core fuerte evita que la pelvis se incline hacia adelante al correr, protegiendo al semitendinoso de sobreestiramientos.',
+        svg: SVGS.fitball_crunch
+      },
+
+      // --- FORTALECIMIENTO B (Miércoles y mix en Viernes) ---
+      fb1: {
+        id: 'fb1',
+        category: 'fuerza',
+        name: 'Deslizamiento Excéntrico de Talones (Hamstring Slides)',
+        ref: 'Ref. terapia: Echado de talones va y regresa',
+        sets: 3,
+        reps: '8-10 reps',
+        tempo: '3s ida lenta / 2s regreso',
+        restLabel: '75s',
+        execSec: 50,
+        restSec: 75,
+        tip: 'Usa calcetines o toalla en piso liso. Si molesta el regreso, apoya la cadera en el suelo para volver y repite solo la fase excéntrica.',
+        svg: SVGS.heel_slides
+      },
+      fb2: {
+        id: 'fb2',
+        category: 'fuerza',
+        name: 'Sentadilla Unilateral a Silla (Sit-to-Stand 1 Pierna)',
+        ref: 'Ref. terapia: Sentado en silla sentadilla una pierna',
+        sets: 3,
+        reps: '8-10 reps / pierna',
+        tempo: '3s bajada controlada',
+        restLabel: '60s',
+        execSec: 50,
+        restSec: 60,
+        tip: 'Evita dejarte caer en la silla. Controla la bajada alineando rodilla con el segundo dedo del pie para equilibrar fuerza entre piernas.',
+        svg: SVGS.single_leg_chair
+      },
+      fb3: {
+        id: 'fb3',
+        category: 'fuerza',
+        name: 'Peso Muerto Rumano a Una Pierna (Control Femoral)',
+        ref: 'Ref. terapia: Parado femoral una pierna',
+        sets: 3,
+        reps: '8 reps / pierna',
+        tempo: '3s bajada / foco pelvis',
+        restLabel: '75s',
+        execSec: 50,
+        restSec: 75,
+        tip: 'Mantén ambas caderas mirando hacia el suelo (no abras la pelvis). Es clave para el control neuromuscular en sprints.',
+        svg: SVGS.single_leg_rdl
+      },
+      fb4: {
+        id: 'fb4',
+        category: 'fuerza',
+        name: 'Paso Atrás en Posición de Carrera (Zancada Inversa)',
+        ref: 'Ref. terapia: Posición de correr hacia atrás',
+        sets: 3,
+        reps: '10 reps / pierna',
+        tempo: 'Controlado, tronco inclinado',
+        restLabel: '60s',
+        execSec: 45,
+        restSec: 60,
+        tip: 'Inclina ligeramente el tronco hacia adelante como en aceleración de fútbol y acompaña con braceo coordinado.',
+        svg: SVGS.reverse_lunge
+      },
+      fb5: {
+        id: 'fb5',
+        category: 'fuerza',
+        name: 'Hip Thrust Clásico (Espalda en Banco/Sillón)',
+        ref: 'Ref. terapia: Hip thrust',
+        sets: 3,
+        reps: '12 reps',
+        tempo: '1s sub / 2s pausa / 2s baj',
+        restLabel: '60s',
+        execSec: 50,
+        restSec: 60,
+        tip: 'Apoya la parte inferior de los omóplatos en el sillón. Mira hacia adelante (mentón recogido) para aislar glúteo mayor.',
+        svg: SVGS.hip_thrust_bench
+      },
+
+      // --- ESTIRAMIENTO Y VUELTA A LA CALMA (Diario) ---
+      e1: {
+        id: 'e1',
+        category: 'estiramiento',
+        name: 'Estiramiento de Gemelos y Sóleo en Pared',
+        ref: 'Ref. terapia: Pared estirar pantorrilla',
+        sets: 2,
+        reps: '30s / pierna',
+        tempo: 'Rodilla recta y luego semi',
+        restLabel: '15s cambio',
+        execSec: 30,
+        restSec: 15,
+        tip: 'Haz 1 serie con la rodilla trasera totalmente estirada (gemelo) y otra ligeramente doblada (sóleo). Talón siempre en el piso.',
+        svg: SVGS.calf_wall
+      },
+      e2: {
+        id: 'e2',
+        category: 'estiramiento',
+        name: 'Estiramiento de Isquiotibiales Sentado (Espalda Neutra)',
+        ref: 'Ref. terapia: Sentado estirar punta para femoral',
+        sets: 2,
+        reps: '30s / pierna',
+        tempo: 'Tensión suave (sin dolor)',
+        restLabel: '15s cambio',
+        execSec: 30,
+        restSec: 15,
+        tip: 'No encorves la espalda para tocar la punta del pie; inclínate desde la cadera hasta sentir un estiramiento suave y agradable (EVA ≤ 2).',
+        svg: SVGS.seated_hamstring
+      },
+      e3: {
+        id: 'e3',
+        category: 'estiramiento',
+        name: 'Estiramiento de Glúteo y Torsión Lateral Echado',
+        ref: 'Ref. terapia: Estiramiento lateral sentarse/echado',
+        sets: 2,
+        reps: '30s / lado',
+        tempo: 'Respiración lenta profunda',
+        restLabel: '15s cambio',
+        execSec: 30,
+        restSec: 15,
+        tip: 'Deja que el peso de la pierna haga el trabajo mientras exhalas lento. Ideal para relajar la cadena posterior al cerrar el día.',
+        svg: SVGS.supine_twist
+      }
+    };
+
+    /**
+     * 3. PLAN SEMANAL (Lunes a Domingo)
+     * Domingo seleccionado por defecto (Recuperación Activa).
+     */
+    const WEEK_PLAN = {
+      lunes: {
+        label: 'Lunes',
+        short: 'Lun',
+        type: 'fuerza',
+        subtitle: 'Movilidad + Fuerza A (Cadena Posterior, Glúteo y Core) + Estiramiento',
+        description: 'Enfoque en fortalecimiento bilateral de glúteo, core y trabajo excéntrico clave en fitball para proteger el semitendinoso.',
+        sections: [
+          { title: 'Movilidad', badge: 'Diario', color: 'emerald', ids: ['m1', 'm2', 'm3', 'm4'] },
+          { title: 'Fortalecimiento A', badge: 'Cadena Posterior & Core', color: 'blue', ids: ['fa1', 'fa2', 'fa3', 'fa4', 'fa5', 'fa6'] },
+          { title: 'Estiramiento y Vuelta a la Calma', badge: 'Diario', color: 'teal', ids: ['e1', 'e2', 'e3'] }
+        ]
+      },
+      martes: {
+        label: 'Martes',
+        short: 'Mar',
+        type: 'recuperacion',
+        subtitle: 'Movilidad + Estiramiento (Recuperación Activa)',
+        description: 'Día de descarga muscular (48h de recuperación de fuerza). Mantén el flujo sanguíneo y la flexibilidad sin fatigar el tendón.',
+        sections: [
+          { title: 'Movilidad', badge: 'Diario', color: 'emerald', ids: ['m1', 'm2', 'm3', 'm4'] },
+          { title: 'Estiramiento y Vuelta a la Calma', badge: 'Diario', color: 'teal', ids: ['e1', 'e2', 'e3'] }
+        ]
+      },
+      miercoles: {
+        label: 'Miércoles',
+        short: 'Mié',
+        type: 'fuerza',
+        subtitle: 'Movilidad + Fuerza B (Unilateral, Excéntrico Femoral y Estabilidad) + Estiramiento',
+        description: 'Trabajo a una pierna para corregir asimetrías entre tu pierna lesionada y la sana, simulando gestos de carrera.',
+        sections: [
+          { title: 'Movilidad', badge: 'Diario', color: 'emerald', ids: ['m1', 'm2', 'm3', 'm4'] },
+          { title: 'Fortalecimiento B', badge: 'Unilateral & Excéntrico', color: 'blue', ids: ['fb1', 'fb2', 'fb3', 'fb4', 'fb5'] },
+          { title: 'Estiramiento y Vuelta a la Calma', badge: 'Diario', color: 'teal', ids: ['e1', 'e2', 'e3'] }
+        ]
+      },
+      jueves: {
+        label: 'Jueves',
+        short: 'Jue',
+        type: 'recuperacion',
+        subtitle: 'Movilidad + Estiramiento (Recuperación Activa)',
+        description: 'Recuperación activa para asimilar el trabajo unilateral del miércoles. Enfócate en respiraciones profundas y cadera fluida.',
+        sections: [
+          { title: 'Movilidad', badge: 'Diario', color: 'emerald', ids: ['m1', 'm2', 'm3', 'm4'] },
+          { title: 'Estiramiento y Vuelta a la Calma', badge: 'Diario', color: 'teal', ids: ['e1', 'e2', 'e3'] }
+        ]
+      },
+      viernes: {
+        label: 'Viernes',
+        short: 'Vie',
+        type: 'fuerza',
+        subtitle: 'Movilidad + Fuerza A/B (Fortalecimiento Integral) + Estiramiento',
+        description: 'Sesión combinada cerrando la semana de fuerza: activación lateral, excéntricos de isquiotibial, estabilidad a 1 pierna y core.',
+        sections: [
+          { title: 'Movilidad', badge: 'Diario', color: 'emerald', ids: ['m1', 'm2', 'm3', 'm4'] },
+          { title: 'Fortalecimiento Integral A/B', badge: 'Mix Clínico', color: 'blue', ids: ['fa1', 'fa3', 'fb2', 'fb3', 'fb4', 'fa6'] },
+          { title: 'Estiramiento y Vuelta a la Calma', badge: 'Diario', color: 'teal', ids: ['e1', 'e2', 'e3'] }
+        ]
+      },
+      sabado: {
+        label: 'Sábado',
+        short: 'Sáb',
+        type: 'recuperacion',
+        subtitle: 'Movilidad + Estiramiento (Recuperación Activa)',
+        description: 'Descarga post-semana de fuerza. Si tienes actividad suave, realiza la movilidad antes como calentamiento obligatorio.',
+        sections: [
+          { title: 'Movilidad', badge: 'Diario', color: 'emerald', ids: ['m1', 'm2', 'm3', 'm4'] },
+          { title: 'Estiramiento y Vuelta a la Calma', badge: 'Diario', color: 'teal', ids: ['e1', 'e2', 'e3'] }
+        ]
+      },
+      domingo: {
+        label: 'Domingo',
+        short: 'Dom',
+        type: 'recuperacion',
+        subtitle: 'Movilidad + Estiramiento (Recuperación Activa)',
+        description: 'Hoy toca cuidar tus tejidos tras la sesión de ayer. Muévete suave, respira profundo y prepara las piernas para el lunes.',
+        sections: [
+          { title: 'Movilidad', badge: 'Diario', color: 'emerald', ids: ['m1', 'm2', 'm3', 'm4'] },
+          { title: 'Estiramiento y Vuelta a la Calma', badge: 'Diario', color: 'teal', ids: ['e1', 'e2', 'e3'] }
+        ]
+      }
+    };
+
+    const DAY_ORDER = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'];
+    const STORAGE_KEY_PROGRESS = 'rehab_semitendinoso_progress_v1';
+    const STORAGE_KEY_EVA = 'rehab_semitendinoso_eva_v1';
+
+    // Estado global
+    let currentDay = 'domingo'; // Domingo seleccionado por defecto
+    let progressState = loadFromStorage(STORAGE_KEY_PROGRESS, {});
+    let evaState = loadFromStorage(STORAGE_KEY_EVA, {});
+
+    // Estado del temporizador
+    let timerInterval = null;
+    let timerTotalSec = 0;
+    let timerRemainingSec = 0;
+    let timerRunning = false;
+    let timerMode = 'exec'; // 'exec' | 'rest'
+    let timerExerciseTitle = '';
+
+    /**
+     * Utilidades de almacenamiento local (con try/catch)
+     */
+    function loadFromStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveToStorage(key, data) {
+      try {
+        localStorage.setItem(key, JSON.stringify(data));
+      } catch (e) {
+        // Ignorar si el navegador bloquea storage
+      }
+    }
+
+    /**
+     * Sonido suave generado con Web Audio API al finalizar temporizador
+     */
+    function playSoftChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        // Dos notas suaves tipo campana clínica
+        [523.25, 659.25].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.18);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.18 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.18 + 0.55);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.18);
+          osc.stop(now + idx * 0.18 + 0.6);
+        });
+      } catch (e) {
+        // Silenciar si audio no está disponible
+      }
+    }
+
+    /**
+     * Helpers de progreso por día y ejercicio
+     */
+    function getExerciseSetsState(day, exId, totalSets) {
+      if (!progressState[day]) progressState[day] = {};
+      if (!Array.isArray(progressState[day][exId]) || progressState[day][exId].length !== totalSets) {
+        progressState[day][exId] = Array(totalSets).fill(false);
+      }
+      return progressState[day][exId];
+    }
+
+    function isExerciseCompleted(day, exId) {
+      const ex = EXERCISES[exId];
+      const setsArr = getExerciseSetsState(day, exId, ex.sets);
+      return setsArr.every(Boolean);
+    }
+
+    function toggleSet(day, exId, setIdx) {
+      const ex = EXERCISES[exId];
+      const setsArr = getExerciseSetsState(day, exId, ex.sets);
+      setsArr[setIdx] = !setsArr[setIdx];
+      saveToStorage(STORAGE_KEY_PROGRESS, progressState);
+      renderExercises();
+      updateHeaderProgress();
+    }
+
+    function toggleCompleteExercise(day, exId) {
+      const ex = EXERCISES[exId];
+      const setsArr = getExerciseSetsState(day, exId, ex.sets);
+      const allDone = setsArr.every(Boolean);
+      progressState[day][exId] = Array(ex.sets).fill(!allDone);
+      saveToStorage(STORAGE_KEY_PROGRESS, progressState);
+      renderExercises();
+      updateHeaderProgress();
+    }
+
+    /**
+     * Renderizado de pestañas de días
+     */
+    function renderDayTabs() {
+      const container = document.getElementById('day-tabs');
+      container.innerHTML = DAY_ORDER.map(dayKey => {
+        const day = WEEK_PLAN[dayKey];
+        const isActive = dayKey === currentDay;
+        const isStrength = day.type === 'fuerza';
+
+        const activeClasses = isActive
+          ? (isStrength
+              ? 'bg-slate-900 text-white shadow-sm ring-2 ring-slate-900/20'
+              : 'bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-600/20')
+          : 'bg-slate-100 text-slate-600 hover:bg-slate-200';
+
+        const dotColor = isStrength
+          ? (isActive ? 'bg-blue-400' : 'bg-blue-600')
+          : (isActive ? 'bg-emerald-200' : 'bg-emerald-500');
+
+        return `
+          <button
+            type="button"
+            onclick="selectDay('${dayKey}')"
+            class="shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition active:scale-95 ${activeClasses}"
+          >
+            <span class="w-2 h-2 rounded-full ${dotColor}"></span>
+            <span>${day.short}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Renderizado del banner del día
+     */
+    function renderDayBanner() {
+      const day = WEEK_PLAN[currentDay];
+      const banner = document.getElementById('day-banner');
+      const isStrength = day.type === 'fuerza';
+
+      banner.className = isStrength
+        ? 'rounded-2xl p-4 border shadow-sm bg-gradient-to-br from-slate-900 to-blue-950 text-white border-slate-800'
+        : 'rounded-2xl p-4 border shadow-sm bg-gradient-to-br from-emerald-50 to-teal-50 text-slate-800 border-emerald-200';
+
+      const badgeClass = isStrength
+        ? 'bg-blue-500/20 text-blue-200 border border-blue-400/30'
+        : 'bg-emerald-600 text-white';
+
+      const descClass = isStrength ? 'text-slate-300' : 'text-slate-600';
+
+      banner.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <h2 class="text-lg sm:text-xl font-extrabold">${day.label}</h2>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeClass}">
+            ${isStrength ? 'Día de Fuerza + Movilidad' : 'Recuperación Activa'}
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm font-semibold mb-1">${day.subtitle}</p>
+        <p class="text-xs ${descClass} leading-relaxed">${day.description}</p>
+      `;
+    }
+
+    /**
+     * Renderizado de las tarjetas de ejercicios del día
+     */
+    function renderExercises() {
+      const day = WEEK_PLAN[currentDay];
+      const container = document.getElementById('exercises-container');
+
+      container.innerHTML = day.sections.map(section => {
+        const badgeStyles = {
+          emerald: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+          blue: 'bg-blue-100 text-blue-900 border-blue-200',
+          teal: 'bg-teal-100 text-teal-800 border-teal-200'
+        }[section.color];
+
+        const barStyles = {
+          emerald: 'bg-emerald-500',
+          blue: 'bg-blue-800',
+          teal: 'bg-teal-500'
+        }[section.color];
+
+        const cardsHtml = section.ids.map(exId => {
+          const ex = EXERCISES[exId];
+          const setsArr = getExerciseSetsState(currentDay, exId, ex.sets);
+          const completed = setsArr.every(Boolean);
+
+          const setCheckboxesHtml = setsArr.map((checked, idx) => `
+            <button
+              type="button"
+              onclick="toggleSet('${currentDay}', '${exId}', ${idx})"
+              class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition active:scale-95 ${
+                checked
+                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                  : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+              }"
+            >
+              <span>S${idx + 1}</span>
+              ${checked
+                ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>'
+                : '<span class="w-3.5 h-3.5 rounded-full border-2 border-slate-300"></span>'
+              }
+            </button>
+          `).join('');
+
+          return `
+            <article class="bg-white rounded-2xl border transition-all duration-200 overflow-hidden shadow-sm ${
+              completed ? 'border-emerald-300 ring-1 ring-emerald-200/70' : 'border-slate-200'
+            }">
+              <div class="p-4 sm:p-5">
+                <div class="flex flex-col sm:flex-row gap-4">
+                  <!-- Ilustración SVG -->
+                  <div class="w-full sm:w-44 h-32 sm:h-32 shrink-0 rounded-xl overflow-hidden border border-slate-100 bg-slate-50 relative">
+                    ${ex.svg}
+                    ${completed ? `
+                      <div class="absolute top-2 right-2 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
+                        ✓ Listo
+                      </div>
+                    ` : ''}
+                  </div>
+
+                  <!-- Detalles del Ejercicio -->
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <h4 class="font-bold text-slate-900 text-base leading-snug ${completed ? 'line-through text-slate-400' : ''}">
+                          ${ex.name}
+                        </h4>
+                        <p class="text-xs text-slate-500 mt-0.5 italic">
+                          ${ex.ref}
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Grid de Métricas -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
+                      <div class="bg-slate-50 rounded-xl p-2 border border-slate-100">
+                        <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Series</span>
+                        <span class="text-xs sm:text-sm font-bold text-slate-800">${ex.sets}</span>
+                      </div>
+                      <div class="bg-slate-50 rounded-xl p-2 border border-slate-100">
+                        <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Repeticiones</span>
+                        <span class="text-xs sm:text-sm font-bold text-slate-800">${ex.reps}</span>
+                      </div>
+                      <div class="bg-slate-50 rounded-xl p-2 border border-slate-100">
+                        <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Tempo</span>
+                        <span class="text-xs font-bold text-slate-800 leading-tight block mt-0.5">${ex.tempo}</span>
+                      </div>
+                      <div class="bg-slate-50 rounded-xl p-2 border border-slate-100">
+                        <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Descanso</span>
+                        <span class="text-xs sm:text-sm font-bold text-slate-800">${ex.restLabel}</span>
+                      </div>
+                    </div>
+
+                    <!-- Tip Clínico -->
+                    <div class="mt-3 flex items-start gap-2 bg-amber-50/70 border border-amber-200/60 rounded-xl p-2.5 text-xs text-amber-950">
+                      <span class="shrink-0 mt-0.5">💡</span>
+                      <p class="leading-relaxed"><strong>Tip clínico:</strong> ${ex.tip}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Controles Interactivos: Temporizadores + Series + Completar -->
+                <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <!-- Botones de Temporizador -->
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onclick="startTimer('${ex.name.replace(/'/g, "\\'")}', ${ex.execSec}, 'exec')"
+                      class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 active:scale-95 transition shadow-sm"
+                    >
+                      <span>⏱️</span> Ejecutar (${ex.execSec}s)
+                    </button>
+                    <button
+                      type="button"
+                      onclick="startTimer('${ex.name.replace(/'/g, "\\'")}', ${ex.restSec}, 'rest')"
+                      class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-blue-50 text-blue-900 border border-blue-200 hover:bg-blue-100 active:scale-95 transition"
+                    >
+                      <span>⏱️</span> Descanso (${ex.restSec}s)
+                    </button>
+                  </div>
+
+                  <!-- Checkboxes de Series + Botón Completar -->
+                  <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center gap-1.5">
+                      ${setCheckboxesHtml}
+                    </div>
+                    <button
+                      type="button"
+                      onclick="toggleCompleteExercise('${currentDay}', '${exId}')"
+                      class="px-3 py-2 rounded-xl text-xs font-bold transition active:scale-95 ${
+                        completed
+                          ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      }"
+                    >
+                      ${completed ? 'Completado ✓' : 'Completar'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <section class="space-y-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-6 rounded-full ${barStyles}"></span>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 uppercase tracking-tight">
+                ${section.title}
+              </h3>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeStyles}">
+                ${section.badge}
+              </span>
+            </div>
+            <div class="space-y-4">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Actualizar barra de progreso del encabezado
+     */
+    function updateHeaderProgress() {
+      const day = WEEK_PLAN[currentDay];
+      const allIds = day.sections.flatMap(s => s.ids);
+      const total = allIds.length;
+      const done = allIds.filter(id => isExerciseCompleted(currentDay, id)).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('progress-day-label').textContent = day.label;
+      document.getElementById('progress-stats').textContent = `${pct}% (${done}/${total})`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('reset-day-name').textContent = day.label;
+      document.getElementById('reset-modal-day-label').textContent = day.label;
+    }
+
+    /**
+     * Actualizar indicador del Semáforo EVA en el encabezado
+     */
+    function updateEvaHeader() {
+      const val = evaState[currentDay];
+      const dot = document.getElementById('eva-header-dot');
+      const label = document.getElementById('eva-header-val');
+
+      if (val === undefined || val === null) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400';
+        label.textContent = 'Registrar';
+        return;
+      }
+
+      label.textContent = `Nivel ${val}/10`;
+      if (val <= 2) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+      } else if (val <= 5) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+      }
+    }
+
+    /**
+     * Cambiar de día
+     */
+    function selectDay(dayKey) {
+      currentDay = dayKey;
+      renderDayTabs();
+      renderDayBanner();
+      renderExercises();
+      updateHeaderProgress();
+      updateEvaHeader();
+    }
+
+    /**
+     * =========================================================
+     * LÓGICA DEL TEMPORIZADOR FLOTANTE
+     * =========================================================
+     */
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById('timer-display').textContent = formatTime(timerRemainingSec);
+      const pct = timerTotalSec > 0 ? (timerRemainingSec / timerTotalSec) * 100 : 0;
+      document.getElementById('timer-progress-bar').style.width = `${pct}%`;
+
+      const iconPause = document.getElementById('timer-icon-pause');
+      const iconPlay = document.getElementById('timer-icon-play');
+      const statusText = document.getElementById('timer-status-text');
+
+      if (timerRemainingSec === 0) {
+        iconPause.classList.add('hidden');
+        iconPlay.classList.remove('hidden');
+        statusText.textContent = '¡Tiempo completado!';
+      } else if (timerRunning) {
+        iconPause.classList.remove('hidden');
+        iconPlay.classList.add('hidden');
+        statusText.textContent = 'En curso...';
+      } else {
+        iconPause.classList.add('hidden');
+        iconPlay.classList.remove('hidden');
+        statusText.textContent = 'En pausa';
+      }
+    }
+
+    function startTimer(exerciseName, seconds, mode) {
+      clearInterval(timerInterval);
+      timerExerciseTitle = exerciseName;
+      timerTotalSec = seconds;
+      timerRemainingSec = seconds;
+      timerMode = mode;
+      timerRunning = true;
+
+      const badge = document.getElementById('timer-mode-badge');
+      const bar = document.getElementById('timer-progress-bar');
+
+      if (mode === 'exec') {
+        badge.textContent = 'Ejecución';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300';
+        bar.className = 'h-full bg-emerald-400 transition-all duration-300';
+      } else {
+        badge.textContent = 'Descanso';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300';
+        bar.className = 'h-full bg-blue-400 transition-all duration-300';
+      }
+
+      document.getElementById('timer-exercise-name').textContent = exerciseName;
+      document.getElementById('floating-timer').classList.remove('hidden');
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (!timerRunning) return;
+        if (timerRemainingSec > 0) {
+          timerRemainingSec--;
+          updateTimerUI();
+          if (timerRemainingSec === 0) {
+            timerRunning = false;
+            clearInterval(timerInterval);
+            playSoftChime();
+            updateTimerUI();
+          }
+        }
+      }, 1000);
+    }
+
+    document.getElementById('timer-btn-toggle').addEventListener('click', () => {
+      if (timerRemainingSec === 0) {
+        startTimer(timerExerciseTitle, timerTotalSec, timerMode);
+        return;
+      }
+      timerRunning = !timerRunning;
+      updateTimerUI();
+    });
+
+    document.getElementById('timer-btn-reset').addEventListener('click', () => {
+      startTimer(timerExerciseTitle, timerTotalSec, timerMode);
+    });
+
+    document.getElementById('timer-btn-close').addEventListener('click', () => {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      document.getElementById('floating-timer').classList.add('hidden');
+    });
+
+    /**
+     * =========================================================
+     * MODAL SEMÁFORO DEL DOLOR (EVA 0-10)
+     * =========================================================
+     */
+    function renderEvaButtons() {
+      const container = document.getElementById('eva-buttons');
+      const currentVal = evaState[currentDay];
+      let html = '';
+
+      for (let i = 0; i <= 10; i++) {
+        const isSelected = currentVal === i;
+        let colorClass = 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100';
+        if (i >= 3 && i <= 5) colorClass = 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100';
+        if (i >= 6) colorClass = 'bg-rose-50 text-rose-800 border-rose-200 hover:bg-rose-100';
+
+        if (isSelected) {
+          if (i <= 2) colorClass = 'bg-emerald-600 text-white border-emerald-600 ring-2 ring-emerald-300';
+          else if (i <= 5) colorClass = 'bg-amber-500 text-white border-amber-500 ring-2 ring-amber-300';
+          else colorClass = 'bg-rose-600 text-white border-rose-600 ring-2 ring-rose-300';
+        }
+
+        html += `
+          <button
+            type="button"
+            onclick="setEvaLevel(${i})"
+            class="py-2.5 rounded-xl font-bold text-sm border transition active:scale-95 ${colorClass}"
+          >
+            ${i}
+          </button>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function setEvaLevel(level) {
+      evaState[currentDay] = level;
+      saveToStorage(STORAGE_KEY_EVA, evaState);
+      renderEvaButtons();
+      updateEvaHeader();
+    }
+
+    document.getElementById('btn-open-eva').addEventListener('click', () => {
+      document.getElementById('eva-modal-day').textContent = WEEK_PLAN[currentDay].label;
+      renderEvaButtons();
+      document.getElementById('eva-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-close-eva').addEventListener('click', () => {
+      document.getElementById('eva-modal').classList.add('hidden');
+    });
+
+    document.getElementById('eva-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'eva-modal') {
+        document.getElementById('eva-modal').classList.add('hidden');
+      }
+    });
+
+    /**
+     * =========================================================
+     * ACORDEÓN REGLAS DE ORO Y REINICIO DEL DÍA
+     * =========================================================
+     */
+    document.getElementById('btn-toggle-rules').addEventListener('click', () => {
+      const content = document.getElementById('rules-content');
+      const chevron = document.getElementById('rules-chevron');
+      const isHidden = content.classList.contains('hidden');
+      content.classList.toggle('hidden');
+      chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    });
+
+    document.getElementById('btn-reset-day').addEventListener('click', () => {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+      document.getElementById('reset-modal').classList.add('hidden');
+    });
+
+    document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+      progressState[currentDay] = {};
+      saveToStorage(STORAGE_KEY_PROGRESS, progressState);
+      document.getElementById('reset-modal').classList.add('hidden');
+      renderExercises();
+      updateHeaderProgress();
+    });
+
+    // Inicialización al cargar la página
+    window.addEventListener('DOMContentLoaded', () => {
+      selectDay('domingo');
+    });
+  </script>
+</body>
+</html>
